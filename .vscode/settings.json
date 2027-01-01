@@ -1,0 +1,47 @@
+{
+    // ===== 换工程时改这三项 =====
+    "xrdap.elf": "build/Debug/guibu.elf",
+    "xrdap.target": "target/stm32h7x.cfg",
+    "xrdap.preset": "Debug",
+
+    // ===== 工具路径：换电脑时改 =====
+    "xrdap.toolPath": "E:/XR-DAP-S2/xrdap.exe",
+    "cortex-debug.openocdPath": "D:/xpack-openocd-0.12.0-7-win32-x64 (1)/xpack-openocd-0.12.0-7/bin/openocd.exe",
+    "cortex-debug.openocdScripts": "D:/xpack-openocd-0.12.0-7-win32-x64 (1)/xpack-openocd-0.12.0-7/openocd/scripts",
+    "cortex-debug.armToolchainPath": "C:/Users/Administrator/AppData/Local/stm32cube/bundles/gnu-tools-for-stm32/13.3.1+st.9/bin",
+    "cortex-debug.armGdbPath": "C:/Users/Administrator/AppData/Local/stm32cube/bundles/gnu-gdb-for-stm32/14.3.1+st.2/bin/arm-none-eabi-gdb.exe",
+    "cortex-debug.jlinkServerPath": "C:/Users/Administrator/AppData/Local/stm32cube/bundles/jlink-gdbserver/9.24.0+st.1/bin/JLinkGDBServerCL.exe",
+    "emberprobe.openocdPath": "D:/xpack-openocd-0.12.0-7-win32-x64 (1)/xpack-openocd-0.12.0-7/bin/openocd.exe",
+    "emberprobe.gdbPath": "C:/Users/Administrator/AppData/Local/stm32cube/bundles/gnu-gdb-for-stm32/14.3.1+st.2/bin/arm-none-eabi-gdb.exe",
+    "emberprobe.armToolchainPath": "C:/Users/Administrator/AppData/Local/stm32cube/bundles/gnu-tools-for-stm32/13.3.1+st.9/bin",
+
+    // ===== CMake / STM32Cube =====
+    "cmake.cmakePath": "cube-cmake",
+    "cmake.configureArgs": [
+        "-DCMAKE_COMMAND=cube-cmake"
+    ],
+    "cmake.preferredGenerators": [
+        "Ninja"
+    ],
+    // ===== C/C++ 代码导航（函数名跳转到定义）=====
+    // 直接指向本机 ST 的 clangd；原来的 "cube" 依赖 PATH 上的 cube 命令，本机 PATH 中没有，
+    // 会导致 clangd 起不来、F12 / Ctrl+点击 无法跳转。
+    "stm32cube-ide-clangd.path": "cube",
+    // --background-index：后台索引整个工程，跨文件（.h 函数声明 -> .c 实现）才能找到定义。
+    "stm32cube-ide-clangd.arguments": [
+        "starm-clangd",
+        "--query-driver=${env:CUBE_BUNDLE_PATH}/gnu-tools-for-stm32/13.3.1+st.9/bin/arm-none-eabi-gcc*",
+        "--query-driver=${env:CUBE_BUNDLE_PATH}/gnu-tools-for-stm32/13.3.1+st.9/bin/arm-none-eabi-g++*",
+        "--background-index"
+    ],
+    // C/C++ 能力统一交给 clangd；Microsoft C/C++ 扩展的 IntelliSense 必须关掉，否则两套引擎互相打架。
+    // 想换回 Microsoft C/C++ 扩展：这里改成 "default"，并把上面的 stm32cube-ide-clangd.enable 设为 false
+    // （c_cpp_properties.json 已按 compile_commands.json 配好，可直接用）。
+    "C_Cpp.intelliSenseEngine": "disabled",
+
+    // ===== EmberProbe =====
+    "emberprobe.sampleFrequencyHz": 200,
+    "emberprobe.transport": "swd",
+    "emberprobe.adapterSpeedKhz": 2000,
+    "emberprobe.cmsisDapQuirk": "enable"
+}

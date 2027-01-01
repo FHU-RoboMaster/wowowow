@@ -1,0 +1,10 @@
+{
+    "recommendations": [
+        "marus25.cortex-debug",
+        "bakesheep.emberprobe",
+        "stmicroelectronics.stm32-vscode-extension",
+        "stmicroelectronics.stm32cube-ide-clangd",
+        "ms-vscode.cpptools",
+        "ms-vscode.cmake-tools"
+    ]
+}

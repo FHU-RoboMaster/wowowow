@@ -1,0 +1,21 @@
+set(_module_sources
+    ${CMAKE_CURRENT_LIST_DIR}/DR16/dr16.c
+    ${CMAKE_CURRENT_LIST_DIR}/dm_imu/imu_rs485.c
+    ${CMAKE_CURRENT_LIST_DIR}/vt13/vt13.c
+    ${CMAKE_CURRENT_LIST_DIR}/motor/dj_motor/dj_motor_drv.c
+    ${CMAKE_CURRENT_LIST_DIR}/motor/dj_motor/dj_motor_ctrl.c
+    ${CMAKE_CURRENT_LIST_DIR}/motor/dm_motor/dm_motor_drv.c
+    ${CMAKE_CURRENT_LIST_DIR}/motor/dm_motor/dm_motor_ctrl.c
+    ${CMAKE_CURRENT_LIST_DIR}/vision/vision_link.c
+)
+
+target_sources(${PROJECT_NAME} PRIVATE ${_module_sources})
+
+target_include_directories(${PROJECT_NAME} PRIVATE
+    ${CMAKE_CURRENT_LIST_DIR}/DR16
+    ${CMAKE_CURRENT_LIST_DIR}/dm_imu
+    ${CMAKE_CURRENT_LIST_DIR}/vt13
+    ${CMAKE_CURRENT_LIST_DIR}/motor/dj_motor
+    ${CMAKE_CURRENT_LIST_DIR}/motor/dm_motor
+    ${CMAKE_CURRENT_LIST_DIR}/vision
+)
